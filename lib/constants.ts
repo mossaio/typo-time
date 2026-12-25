@@ -1,0 +1,7 @@
+export const TREATMENTS = [['bold','Bold & Massive'],['condensed','Condensed & Overlap'],['outline','Outline & Lines'],['playful','Playful & Colorful'],['shadow','3D Shadow'],['neon','Neon Glow'],['glass','Glass'],['print','Offset Print']] as const;
+export const LAYOUTS = [['horizontal','Horizontal'],['stacked','Stacked Poster'],['swiss','Swiss Grid'],['diagonal','Diagonal'],['cropped','Cropped Edge'],['monolith','Monolith'],['circular','Circular'],['magazine','Magazine'],['dots','Dot Grid']] as const;
+export const FONTS = [["'Anton', sans-serif",'Anton'],["'Archivo Black', sans-serif",'Archivo Black'],["'Space Grotesk', sans-serif",'Space Grotesk'],["'Bebas Neue', sans-serif",'Bebas Neue'],["'Courier Prime', monospace",'Courier Prime'],["'Space Mono', monospace",'Space Mono']] as const;
+export const THEMES = [['paper','Paper & Ink','#F4F1EA'],['electric','Electric Blue','#0038FF'],['red','Red Edition','#E6261F'],['soft','Soft Contrast','#DDE0DA'],['midnight','Midnight','#0B1026'],['desert','Desert','#E9C9A0'],['neon','Neon','#0D0221'],['emerald','Emerald','#073B2F'],['rose','Rose','#F6D5D8'],['retro','Retro 70s','#F2E3BC']] as const;
+export const MOTIONS = ['morph','slide','stretch','split','overlap','off','flip','drop'] as const;
+export const RANGES = [['size','Size',0.5,1.25,0.05],['gap','Spacing',-0.04,0.1,0.01],['tilt','Tilt',-15,15,1],['sw','Outline width',1,9,0.5]] as const;
+export const STORAGE_KEY = 'typo-settings-v2';
