@@ -1,3 +1,4 @@
+import { PALETTES } from '@/lib/constants';
 import type { ColorKey, Flag, Settings, Update } from '@/lib/types';
 
 const KEYS: [ColorKey, string][] = [['bg', 'Background'], ['fg', 'Digits'], ['accent', 'Accent']];
@@ -7,6 +8,14 @@ export default function ColorControls({ s, update, colors }: { s: Settings; upda
   return (
     <section>
       <h3 className="meta-label mb-2.5">Custom colors</h3>
+      <p className="text-[11px] mb-2 opacity-70">Palettes (colors only, fine-tune below)</p>
+      <div className="grid grid-cols-6 gap-2 mb-3">
+        {PALETTES.map(([name, bg, fg, accent]) => (
+          <button key={name} title={name} aria-label={name} onClick={() => update({ custom: { bg, fg, accent } })}
+            aria-pressed={s.custom.bg === bg && s.custom.fg === fg && s.custom.accent === accent}
+            className="swatch" style={{ background: `conic-gradient(${bg} 0 50%, ${fg} 0 78%, ${accent} 0)` }} />
+        ))}
+      </div>
       <div className="grid grid-cols-3 gap-2 text-[11px]">
         {KEYS.map(([k, label]) => (
           <label key={k}>{label}

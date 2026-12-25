@@ -26,14 +26,14 @@ export default function TypoClock() {
   }), [randomize, toggleAuto]));
 
   const index = LAYOUTS.findIndex(([id]) => id === s.layout);
-  const edition = index < 0 ? 'TYPO EDITION' : `EDITION 0${index + 1} — ${LAYOUTS[index][1].toUpperCase()}`;
+  const edition = index < 0 ? 'TYPO EDITION' : `EDITION ${String(index + 1).padStart(2, '0')} — ${LAYOUTS[index][1].toUpperCase()}`;
   const date = now?.toLocaleDateString('en-US', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }).replace(/,/g, '').toUpperCase() ?? '';
   const ampm = !s.is24h && now ? (now.getHours() >= 12 ? 'PM' : 'AM') : '';
 
   return (
     <>
       <div className="swiss-grid-lines" aria-hidden="true" />
-      <AnalogRing active={s.analog} now={now} />
+      <AnalogRing active={s.analog} face={s.face} now={now} />
       <Header edition={edition} onRandom={randomize} onOpen={() => setOpen(true)} />
       <Clock s={s} now={now} />
       <Footer date={date} ampm={ampm} auto={s.auto} />

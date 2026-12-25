@@ -10,20 +10,14 @@ export default function Header({ edition, onRandom, onOpen }: { edition: string;
     <div className="flex items-center gap-3 pointer-events-auto">
       <button
         id="btn-random-quick" onClick={onRandom}
-        className="meta-label px-2.5 py-1.5 rounded-full border transition-colors hover:opacity-100 opacity-75"
-        style={{ borderColor: 'var(--border)', color: 'var(--fg)' }}
+        className="fab"
         title="Random Composition (R)"
-      >
-        RANDOM
-      </button>
+      ><svg className="ico ico-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5" /></svg><span>RANDOM</span></button>
       <button
         id="btn-open-controls" onClick={onOpen}
-        className="meta-label px-3 py-1.5 rounded-full border transition-colors font-semibold"
-        style={{ borderColor: 'var(--fg)', color: 'var(--fg)' }}
+        className="fab fab-solid"
         title="Open Controls (C)"
-      >
-        CONTROLS
-      </button>
+      ><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9m4 0h3M4 16h3m4 0h9" /><circle cx="15" cy="8" r="2" /><circle cx="9" cy="16" r="2" /></svg><span>CONTROLS</span></button>
     </div>
   </header>
   );

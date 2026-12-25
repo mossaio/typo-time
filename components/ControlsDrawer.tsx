@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import OptionGroup from './OptionGroup';
 import ColorControls from './ColorControls';
 import { toggleFullscreen } from '@/hooks/useShortcuts';
-import { FONTS, LAYOUTS, MOTIONS, RANGES, THEMES, TREATMENTS } from '@/lib/constants';
+import { FACES, FONTS, LAYOUTS, MOTIONS, RANGES, THEMES, TREATMENTS } from '@/lib/constants';
 import type { ColorKey, Settings, Update } from '@/lib/types';
 
 interface Props {
@@ -56,9 +56,10 @@ export default function ControlsDrawer({ open, onClose, s, update, colors, onRan
       </section>
       <OptionGroup title="Motion Effect" cols="grid-cols-3" value={s.motion}
         options={MOTIONS.map((m) => [m, m[0].toUpperCase() + m.slice(1)] as const)} onChange={(motion) => update({ motion })} />
-      <section className="grid grid-cols-2 gap-2">
+      <OptionGroup title="Analog Face" value={s.analog ? s.face : 'off'} options={FACES}
+        onChange={(v) => update(v === 'off' ? { analog: false } : { analog: true, face: v })} />
+      <section className="grid grid-cols-1 gap-2">
         <button className={BTN} onClick={() => update({ is24h: !s.is24h })}>Format: {s.is24h ? '24H' : '12H'}</button>
-        <button className={`${BTN}${s.analog ? ' active' : ''}`} onClick={() => update({ analog: !s.analog })}>Analog Ring: {s.analog ? 'ON' : 'OFF'}</button>
       </section>
       <button className="ctrl-btn py-2.5 rounded-xl text-xs" onClick={onReset}>Reset to defaults</button>
       <button onClick={toggleFullscreen} style={{ backgroundColor: 'var(--fg)', color: 'var(--bg)' }}
