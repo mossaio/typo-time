@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react';
 import Digit from './Digit';
+import CircleArt from './CircleArt';
 import type { Settings } from '@/lib/types';
 
+const CIRCLES = ['cframe','rings','radial','ctype','segment','orbital','swisscircle','softdial','hemi','infinity'];
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function Clock({ s, now }: { s: Settings; now: Date | null }) {
@@ -17,8 +19,9 @@ export default function Clock({ s, now }: { s: Settings; now: Date | null }) {
   return (
     <main id="stage">
       <div id="clock-root" style={style} aria-label="Current Time"
-        className={`layout-${s.layout} treatment-${s.treatment}${s.grad ? ' grad' : ''}${s.perdigit ? ' perdigit' : ''}`}>
+        className={`layout-${s.layout}${CIRCLES.includes(s.layout) ? ' is-circle' : ''} treatment-${s.treatment}${s.grad ? ' grad' : ''}${s.perdigit ? ' perdigit' : ''}`}>
         <div className="time-core">
+          <CircleArt layout={s.layout} now={now} />
           <span className="orbit" aria-hidden="true" style={{ '--sec': `${(now?.getSeconds() ?? 0) * 6}deg` } as CSSProperties} />
           <div className="time-group hours-group" id="hours-group">
             <Digit id="d-h1" value={h1} motion={s.motion} />

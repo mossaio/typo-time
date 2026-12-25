@@ -63,7 +63,7 @@ export default function ControlsDrawer({ open, onClose, s, update, colors, onRan
       </section>
       <button className="ctrl-btn py-2.5 rounded-xl text-xs" onClick={onReset}>Reset to defaults</button>
       <button onClick={toggleFullscreen} style={{ backgroundColor: 'var(--fg)', color: 'var(--bg)' }}
-        className="w-full py-3 rounded-xl text-xs font-semibold tracking-widest uppercase hover:opacity-90">
+        className="cta w-full py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:opacity-90">
         {full ? 'Exit Fullscreen' : 'Enter Fullscreen'}
       </button>
     </aside>
